@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EchoTab AI Chat</title>
+  <style>
+    :root {
+      /* Catppuccin Mocha Color Palette */
+      --ctp-base: #1e1e2e;
+      --ctp-mantle: #181825;
+      --ctp-crust: #11111b;
+      --ctp-surface0: #313244;
+      --ctp-surface1: #45475a;
+      --ctp-surface2: #585b70;
+      --ctp-overlay0: #6c7086;
+      --ctp-overlay1: #7f849c;
+      --ctp-overlay2: #9399b2;
+      --ctp-subtext0: #a6adc8;
+      --ctp-subtext1: #bac2de;
+      --ctp-text: #cdd6f4;
+      --ctp-lavender: #b4befe;
+      --ctp-blue: #89b4fa;
+      --ctp-sapphire: #74c7ec;
+      --ctp-sky: #89dceb;
+      --ctp-teal: #94e2d5;
+      --ctp-green: #a6e3a1;
+      --ctp-yellow: #f9e2af;
+      --ctp-peach: #fab387;
+      --ctp-maroon: #eba0ac;
+      --ctp-red: #f38ba8;
+      --ctp-mauve: #cba6f7;
+      --ctp-pink: #f5c2e7;
+      --ctp-flamingo: #f2cdcd;
+      --ctp-rosewater: #f5e0dc;
+
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --border-radius: 12px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: var(--ctp-base);
+      color: var(--ctp-text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 800px;
+      height: 90vh;
+      background: var(--ctp-mantle);
+      border: 1px solid var(--ctp-surface0);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: var(--ctp-surface0);
+      padding: 20px;
+      border-bottom: 1px solid var(--ctp-surface1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--ctp-mauve), var(--ctp-blue));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ctp-base);
+    }
+
+    .chat-info h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ctp-text);
+    }
+
+    .chat-status {
+      font-size: 13px;
+      color: var(--ctp-subtext1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ctp-green);
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: var(--ctp-base);
+      scroll-behavior: smooth;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: var(--ctp-mantle);
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: var(--ctp-surface1);
+      border-radius: 3px;
+    }
+
+    .message {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message.user {
+      align-items: flex-end;
+    }
+
+    .message.assistant {
+      align-items: flex-start;
+    }
+
+    .message-bubble {
+      max-width: 70%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .message.user .message-bubble {
+      background: var(--ctp-blue);
+      color: var(--ctp-base);
+    }
+
+    .message.assistant .message-bubble {
+      background: var(--ctp-surface1);
+      color: var(--ctp-text);
+    }
+
+    .message-time {
+      font-size: 11px;
+      color: var(--ctp-subtext0);
+      margin-top: 4px;
+      margin-left: 4px;
+      margin-right: 4px;
+    }
+
+    .welcome-message {
+      text-align: center;
+      color: var(--ctp-subtext1);
+      font-size: 14px;
+      margin: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .welcome-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--ctp-mauve), var(--ctp-blue));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--ctp-base);
+    }
+
+    .chat-input-container {
+      padding: 20px;
+      border-top: 1px solid var(--ctp-surface0);
+      background: var(--ctp-mantle);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .chat-input {
+      width: 100%;
+      min-height: 44px;
+      max-height: 120px;
+      padding: 12px 16px;
+      background: var(--ctp-surface0);
+      border: 1px solid var(--ctp-surface1);
+      border-radius: 22px;
+      color: var(--ctp-text);
+      font-family: inherit;
+      font-size: 14px;
+      resize: none;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .chat-input::placeholder {
+      color: var(--ctp-subtext0);
+    }
+
+    .chat-input:focus {
+      border-color: var(--ctp-blue);
+      box-shadow: 0 0 0 3px rgba(137, 180, 250, 0.15);
+    }
+
+    .send-button {
+      width: 44px;
+      height: 44px;
+      background: var(--ctp-blue);
+      color: var(--ctp-base);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .send-button:hover:not(:disabled) {
+      background: var(--ctp-sapphire);
+      transform: translateY(-1px);
+    }
+
+    .send-button:active {
+      transform: translateY(0);
+    }
+
+    .send-button:disabled {
+      background: var(--ctp-surface1);
+      color: var(--ctp-subtext0);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .typing-indicator {
+      display: none;
+      padding: 12px 16px;
+      background: var(--ctp-surface1);
+      border-radius: 18px;
+      max-width: 70%;
+      margin-bottom: 20px;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--ctp-subtext0);
+      border-radius: 50%;
+      animation: typing 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
+      30% { transform: translateY(-10px); opacity: 1; }
+    }
+
+    .error-message {
+      background: var(--ctp-red);
+      color: var(--ctp-base);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      
+      .chat-container {
+        height: 95vh;
+      }
+      
+      .message-bubble {
+        max-width: 85%;
+      }
+      
+      .chat-header {
+        padding: 16px;
+      }
+      
+      .chat-messages, .chat-input-container {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="chat-avatar">AI</div>
+      <div class="chat-info">
+        <h2>AI Assistant</h2>
+        <div class="chat-status">
+          <div class="status-dot"></div>
+          <span id="statusText">Ready</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-message">
+        <div class="welcome-icon">🤖</div>
+        <p>Welcome to EchoTab AI Chat!</p>
+        <p>Ask me anything and I'll help you out.</p>
+      </div>
+    </div>
+
+    <div class="chat-input-container">
+      <div class="error-message" id="errorMessage"></div>
+      <form class="chat-form" id="promptForm">
+        <div class="input-wrapper">
+          <textarea 
+            class="chat-input" 
+            id="promptInput" 
+            placeholder="Type your message..." 
+            rows="1"
+            required
+          ></textarea>
+        </div>
+        <button class="send-button" id="sendBtn" type="submit" title="Send message">
+          ➤
+        </button>
+        
+      </form>
+    </div>
+  </div>
+
+  <script src="./chat.js"></script>
+</body>
+</html>

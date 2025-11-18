@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "ECHOTAB",
+  "version": "1.0",
+  "description": "Auto-save and search memories with text + image",
+  "permissions": ["activeTab", "storage", "tabs", "scripting", "tabCapture", "notifications"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["chat.html", "chat.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

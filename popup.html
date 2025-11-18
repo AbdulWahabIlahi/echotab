@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      color: #333;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #0d5bbd; }
+    .status {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      margin: 8px 0;
+      padding: 8px;
+      background: #f0f0f0;
+      border-radius: 4px;
+    }
+    .info {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h3 style="text-align: center; margin-bottom: 20px;">🧠 EchoTab Memory</h3>
+  
+  <div class="info">
+    Auto-saving pages after 2 seconds of viewing ⏱️
+  </div>
+  
+  <button id="openChatBtn">💬 Open Chat</button>
+  
+  <div class="status" id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
